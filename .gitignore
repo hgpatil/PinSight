@@ -1,0 +1,7 @@
+.artifacts/
+.artifact-state/
+artifact-results/
+*.iid
+*.image-inspect.json
+__pycache__/
+*.pyc
