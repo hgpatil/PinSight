@@ -20,7 +20,7 @@ make ARTIFACT_DIR=/absolute/path/to/release results
 
 Use `SUDO=1` on the same invocation if the host requires interactive `sudo docker`. `make pinsight` runs only the deterministic MCP synthesis selection and is an alternative to the complete five-selection `make test`, not a retry mechanism.
 
-See `docs/getting-started.md` and `docs/scientific-scope.md`. The pre-existing material under `Documents/` is preserved as historical/project-positioning material and has not been rewritten by this integration preparation.
+See `docs/getting-started.md` and `docs/scientific-scope.md`.
 
 ## Future public artifact
 
