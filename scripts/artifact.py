@@ -11,10 +11,11 @@ directory and delegates to that package's Makefile.
 import argparse
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 
-COMMANDS = ("help", "check", "docker.build", "test", "pinsight", "results")
+COMMANDS = ("help", "check", "docker.build", "test", "pinsight", "results", "mcp.prepare", "mcp")
 
 
 def help_text():
@@ -26,6 +27,8 @@ make ARTIFACT_DIR=/absolute/path/to/extracted/release docker.build
 make ARTIFACT_DIR=/absolute/path/to/extracted/release test
 make ARTIFACT_DIR=/absolute/path/to/extracted/release pinsight
 make ARTIFACT_DIR=/absolute/path/to/extracted/release results
+make ARTIFACT_DIR=/absolute/path/to/extracted/release TARGET_DIR=/absolute/input OUTPUT_DIR=/absolute/output mcp.prepare
+make ARTIFACT_DIR=/absolute/path/to/extracted/release MCP_CONFIG=/absolute/output/.pinsight-mcp/connection.json mcp
 
 Set SUDO=1 for the artifact launcher's interactive sudo-docker mode.
 There is no public artifact download yet; private preview credentials are
@@ -49,7 +52,29 @@ def main(argv=None):
         print("not a compatible extracted artifact release: " + str(root), file=sys.stderr)
         return 2
     # Delegation preserves the package-local, qualified implementation.
-    return subprocess.run(["make", "-C", str(root), a.command], check=False).returncode
+    # Make inherits TARGET_DIR, OUTPUT_DIR, MCP_CONFIG, SUDO and VERBOSE.  No
+    # value is parsed or reconstructed here, preserving argv/path boundaries in
+    # the package-owned implementation.
+    # MCP stdout is a protocol channel.  Suppress GNU Make's directory and
+    # recipe chatter for delegated commands; command diagnostics still flow
+    # to stderr and the package launcher owns MCP stdout.
+    rc = subprocess.run(
+        ["make", "--no-print-directory", "--silent", "-C", str(root), a.command],
+        check=False,
+    ).returncode
+    if rc == 0 and a.command == "mcp.prepare":
+        output = os.environ.get("OUTPUT_DIR", "")
+        if output:
+            config = Path(output).expanduser().resolve() / ".pinsight-mcp" / "connection.json"
+            repo = Path(__file__).resolve().parents[1]
+            base = ["/usr/bin/make", "--no-print-directory", "--silent", "-C", str(repo),
+                    f"ARTIFACT_DIR={root}", f"MCP_CONFIG={config}", "mcp"]
+            command = " ".join(shlex.quote(x) for x in base)
+            print("CLAUDE_CODE_REGISTER")
+            print("claude mcp add --transport stdio --scope project pinsight -- " + command)
+            print("CODEX_REGISTER")
+            print("codex mcp add pinsight -- " + command)
+    return rc
 
 
 if __name__ == "__main__":

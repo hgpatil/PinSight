@@ -1,31 +1,73 @@
 # PinSight
 
-PinSight is an agent-facing MCP system for bounded dynamic instrumentation and source-level semantic observation built on Intel Pin and STAPIN. This repository is the planned project home; it remains private and is not yet a public software release.
+PinSight lets a coding agent investigate a running native program with Intel Pin and STAPIN. **PinSight is not an LLM.** The agent decides what to ask and what instrumentation to generate; PinSight provides MCP tools for semantic exploration, Pintool compilation, execution, and evidence retention.
 
-The PinSight implementation is distributed as a binary-only component of the separately reviewed reproducibility artifact. STAPIN is the semantic instrumentation foundation and is maintained under its own authorship and release path. This repository does not publish PinSight, STAPIN, or TCF implementation source.
-
-## Artifact status
-
-The current artifact is under private co-author review. No public Zenodo DOI or archive URL has been approved, so this repository intentionally contains no private-preview link or token.
-
-Authorized reviewers who already possess an extracted artifact can use this repository's front end by naming its `release` directory:
-
-```bash
-make help
-make ARTIFACT_DIR=/absolute/path/to/release check
-make ARTIFACT_DIR=/absolute/path/to/release docker.build
-make ARTIFACT_DIR=/absolute/path/to/release test
-make ARTIFACT_DIR=/absolute/path/to/release results
+```mermaid
+flowchart LR
+  subgraph Host
+    U[Researcher]
+    A[Claude Code or Codex]
+    L[Quiet Make launcher]
+    O[External output directory]
+  end
+  subgraph Docker[Network-disabled Docker container]
+    M[PinSight MCP server]
+    C[C++ compiler]
+    P[Intel Pin + generated Pintool]
+    S[STAPIN semantic SDK/plugin]
+    T[Target executable]
+  end
+  U -->|question and approvals| A
+  A <-->|MCP over stdio| L
+  L <-->|protocol-only stdout| M
+  M --> S
+  M --> C --> P
+  P -->|instruments| T
+  P -->|structured result| M
+  M -->|source, ELF, result, receipts| O
+  T -->|captured stdout/stderr| O
+  U -->|independent verification| O
 ```
 
-Use `SUDO=1` on the same invocation if the host requires interactive `sudo docker`. `make pinsight` runs only the deterministic MCP synthesis selection and is an alternative to the complete five-selection `make test`, not a retry mechanism.
+Intel Pin instruments the target while it runs. STAPIN adds source-aware symbol and expression discovery. PinSight exposes those capabilities over MCP and compiles agent-authored C++ Pintools inside the verified container. The target also runs inside that container; generated code, structured observations, application output, and cleanup receipts remain in a host output directory.
 
-See `docs/getting-started.md` and `docs/scientific-scope.md`.
+## Quick start
 
-## Future public artifact
+The companion repository is only a front end. Obtain and extract the separately distributed research artifact first.
 
-After publication approval, a versioned release manifest may identify an exact public Zenodo record, archive byte count, and SHA-256. A future fetch command must verify those values before extraction and must never use an unpublished preview URL, a moving “latest” link, or a hash obtained from the downloaded payload itself.
+```bash
+export ARTIFACT_DIR=/absolute/path/to/extracted/release
+export ARTIFACT_RUNTIME_DIR=/absolute/path/to/external/runtime
 
-## Licensing
+make ARTIFACT_DIR="$ARTIFACT_DIR" ARTIFACT_RUNTIME_DIR="$ARTIFACT_RUNTIME_DIR" check
+make ARTIFACT_DIR="$ARTIFACT_DIR" ARTIFACT_RUNTIME_DIR="$ARTIFACT_RUNTIME_DIR" docker.build
+make ARTIFACT_DIR="$ARTIFACT_DIR" ARTIFACT_RUNTIME_DIR="$ARTIFACT_RUNTIME_DIR" test
+make ARTIFACT_DIR="$ARTIFACT_DIR" ARTIFACT_RUNTIME_DIR="$ARTIFACT_RUNTIME_DIR" results
+```
 
-The existing repository `LICENSE.md` is preserved. The new root `Makefile` and `scripts/artifact.py` carry explicit BSD-3-Clause file notices; their complete license text is `scripts/LICENSE`. Third-party and artifact-component licenses remain with the corresponding Zenodo payload and are not superseded here.
+These deterministic tests require no coding-agent account or model credentials. Add `SUDO=1` only when that is the system administrator’s approved Docker access method.
+
+For a live investigation:
+
+```bash
+mkdir -p analysis/target analysis/output
+make ARTIFACT_DIR="$ARTIFACT_DIR" ARTIFACT_RUNTIME_DIR="$ARTIFACT_RUNTIME_DIR" \
+  TARGET_DIR="$PWD/analysis/target" OUTPUT_DIR="$PWD/analysis/output" mcp.prepare
+```
+
+Then register the printed quiet-Make MCP command with your agent. If `ARTIFACT_RUNTIME_DIR` is nondefault, confirm it appears in the registered server command; add it explicitly if the current generated command omits it.
+
+## Learn by doing
+
+- [Getting started](docs/getting-started.md): prerequisites and every command’s purpose.
+- [Packaged xz tutorial](docs/tutorial-xz.md): ask, observe, and independently verify a qualified investigation.
+- [Bring Your Own Binary](docs/tutorial-byob.md): compile a small application, do not supply source to the agent, and inspect the generated Pintool.
+- [Understanding results](docs/understanding-results.md): connect an MCP answer to source, ELF, result, output, and cleanup receipts.
+- [Troubleshooting](docs/troubleshooting.md): diagnose deployment, permissions, compilation, result, and cleanup failures.
+- [Scientific scope](docs/scientific-scope.md): claims and limitations.
+
+## Security and status
+
+Docker access is effectively root-equivalent. Interactive authentication does not necessarily authorize the detached `sudo -n docker ...` calls used by an MCP server. Ask the system administrator for an appropriate local policy; this project does not recommend universal passwordless sudo, Docker-group membership, sandbox bypass, or daemon reconfiguration.
+
+The repository and artifact remain private. Existing component licenses apply; no new evaluation license or public redistribution authorization is implied.
