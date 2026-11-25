@@ -2,6 +2,26 @@
 
 PinSight lets a coding agent investigate a running native program with Intel Pin and STAPIN. **PinSight is not an LLM.** The agent decides what to ask and what instrumentation to generate; PinSight provides MCP tools for semantic exploration, Pintool compilation, execution, and evidence retention.
 
+## Research artifact — private co-author preview
+
+The current PinSight front end is compatible with the STAPIN/PinSight RC10 research artifact.
+
+**Version:** `1.0.0-binary-rc10-coauthor-review-1`
+
+The research artifact is available through the private Zenodo access link circulated separately to the co-authors.
+
+Download and extract the artifact, then follow the instructions in `release/START_HERE.md`.
+
+**Archive filename:**
+
+`stapin-pinsight-research-artifact-1.0.0-binary-rc10-coauthor-review-1-PRIVATE_REVIEW_ONLY.tar.gz`
+
+**SHA-256:**
+
+`5fa952924c68fc1563a92f568c6f633354f4d857c4112cc12c16251c001fd7fb`
+
+The artifact is currently restricted to authorized private review and testing.
+
 ```mermaid
 flowchart LR
   subgraph Host
