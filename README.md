@@ -93,13 +93,19 @@ Then register the printed quiet-Make MCP command with your agent. If `ARTIFACT_R
 
 Docker access is effectively root-equivalent. Interactive authentication does not necessarily authorize the detached `sudo -n docker ...` calls used by an MCP server. Ask the system administrator for an appropriate local policy; this project does not recommend universal passwordless sudo, Docker-group membership, sandbox bypass, or daemon reconfiguration.
 
-The proprietary PinSight components expressly designated by the distribution are
-intended to be available under the PinSight Research and Evaluation License v1.0
-after final legal and rights approval. It permits personal, academic,
+The original companion integration code, tests, and documentation in this
+repository are BSD-3-Clause licensed except where a file carries a different
+license or notice. This repository does not contain the proprietary PinSight
+implementation, executable, embedded templates, Intel Pin, or STAPIN SDK.
+
+The proprietary PinSight components expressly designated by the separate
+research artifact are intended to be available under the PinSight Research and
+Evaluation License v1.0 after final legal review and explicit adoption. The
+proposed policy permits personal, academic,
 noncommercial research, and internal nonproduction commercial evaluation without
 a fixed evaluation period. Production deployment, product/service integration,
 and commercial redistribution require a separate written license; contact
-`pinsight.licensing@gmail.com`. Intel Pin, STAPIN, BSD-licensed launcher files,
+`pinsight.licensing@gmail.com`. Intel Pin, STAPIN, BSD-licensed companion files,
 workloads, and other third-party components retain their own terms. PinSight is
 proprietary software, not an open-source implementation.
 

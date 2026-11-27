@@ -8,6 +8,10 @@ Every successful recovery execution preserved exact packaged-native stdout (34,4
 
 These are functional demonstrations, not blinded/statistical comparisons or proof of general agent effectiveness. Claude permission compliance was partial because its session transitioned from Manual to Auto. Networked image construction is non-hermetic; runtime containers have no network. BYOB targets compatible x86-64 Linux ELF/DWARF and does not make malicious code safe.
 
-The public companion contains no PinSight implementation source. The binary
-artifact and its components have mixed license terms; technical qualification is
-not a claim that every component is open source or suitable for production.
+The public companion's original integration code, tests, and documentation are
+BSD-3-Clause licensed except where a file carries a separate notice. It contains
+no PinSight implementation source or binary. The separately distributed binary
+artifact and its components have mixed terms; technical qualification is not a
+claim that every component is open source or suitable for production. The
+proposed proprietary PinSight license remains conditional on legal review and
+explicit adoption.
