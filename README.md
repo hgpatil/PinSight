@@ -2,25 +2,28 @@
 
 PinSight lets a coding agent investigate a running native program with Intel Pin and STAPIN. **PinSight is not an LLM.** The agent decides what to ask and what instrumentation to generate; PinSight provides MCP tools for semantic exploration, Pintool compilation, execution, and evidence retention.
 
-## Research artifact — private co-author preview
+## Research artifact
 
 The current PinSight front end is compatible with the STAPIN/PinSight RC10 research artifact.
 
-**Version:** `1.0.0-binary-rc10-coauthor-review-1`
+**Version:** `1.0.0`
 
-The research artifact is available through the private Zenodo access link circulated separately to the co-authors.
+The versioned research artifact is available from Zenodo:
+
+`https://doi.org/@ZENODO_VERSION_DOI@`
 
 Download and extract the artifact, then follow the instructions in `release/START_HERE.md`.
 
 **Archive filename:**
 
-`stapin-pinsight-research-artifact-1.0.0-binary-rc10-coauthor-review-1-PRIVATE_REVIEW_ONLY.tar.gz`
+`@PUBLIC_ARCHIVE_FILENAME@`
 
 **SHA-256:**
 
-`5fa952924c68fc1563a92f568c6f633354f4d857c4112cc12c16251c001fd7fb`
+`@PUBLIC_ARCHIVE_SHA256@`
 
-The artifact is currently restricted to authorized private review and testing.
+Verify the checksum before extraction. The research artifact is mixed-license
+software; consult its `LICENSES_AND_NOTICES.md` before use.
 
 ```mermaid
 flowchart LR
@@ -86,8 +89,19 @@ Then register the printed quiet-Make MCP command with your agent. If `ARTIFACT_R
 - [Troubleshooting](docs/troubleshooting.md): diagnose deployment, permissions, compilation, result, and cleanup failures.
 - [Scientific scope](docs/scientific-scope.md): claims and limitations.
 
-## Security and status
+## Security, licensing, and citation
 
 Docker access is effectively root-equivalent. Interactive authentication does not necessarily authorize the detached `sudo -n docker ...` calls used by an MCP server. Ask the system administrator for an appropriate local policy; this project does not recommend universal passwordless sudo, Docker-group membership, sandbox bypass, or daemon reconfiguration.
 
-The repository and artifact remain private. Existing component licenses apply; no new evaluation license or public redistribution authorization is implied.
+The proprietary PinSight components expressly designated by the distribution are
+intended to be available under the PinSight Research and Evaluation License v1.0
+after final legal and rights approval. It permits personal, academic,
+noncommercial research, and internal nonproduction commercial evaluation without
+a fixed evaluation period. Production deployment, product/service integration,
+and commercial redistribution require a separate written license; contact
+`pinsight.licensing@gmail.com`. Intel Pin, STAPIN, BSD-licensed launcher files,
+workloads, and other third-party components retain their own terms. PinSight is
+proprietary software, not an open-source implementation.
+
+Cite the paper and versioned artifact using [CITATION.cff](CITATION.cff). Do not
+replace the version DOI with the Zenodo draft record number.

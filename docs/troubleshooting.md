@@ -2,7 +2,7 @@
 
 | Symptom | Probable cause | Diagnostic | Appropriate recovery |
 |---|---|---|---|
-| `artifact not publicly available` or incompatible release | Missing/wrong `ARTIFACT_DIR` | `test -f "$ARTIFACT_DIR/SHA256SUMS"` | Point to the extracted `release` directory; do not point at the archive or companion repo. |
+| Artifact missing or incompatible | Missing/wrong `ARTIFACT_DIR` | `test -f "$ARTIFACT_DIR/SHA256SUMS"` | Download the versioned Zenodo artifact, verify its published checksum, and point to the extracted `release` directory—not the archive or companion repo. |
 | State belongs to another artifact | Wrong/reused runtime directory | Inspect `ARTIFACT_RUNTIME_DIR/state/artifact-binding.json` | Use a fresh external runtime directory; do not delete evidence from a failed run. |
 | Registered MCP command cannot find image/state | Nondefault runtime path omitted from generated registration | Inspect the registered command | Add `ARTIFACT_RUNTIME_DIR=/absolute/path` to the quiet-Make command. |
 | Foreground Docker works; MCP startup fails | Interactive authorization does not cover a new-session subprocess with no password input | Run the complete Python detached preflight in `getting-started.md` | Stop before agent use; ask the administrator for an approved policy. Do not assume `sudo -v` is sufficient. |

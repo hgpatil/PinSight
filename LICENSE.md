@@ -1,16 +1,131 @@
-SPDX-License-Identifier: LicenseRef-PinSight-NC-1.0
+PinSight Research and Evaluation License v1.0
 
-PinSight Non-Commercial License v1.0
-Copyright (c) 2026 Harish Patil
+SPDX License Identifier:
+LicenseRef-PinSight-RE-1.0
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software") to use, copy, modify, merge, publish, distribute the Software, including in public forks and free hosted services, for personal, academic, or internal non-commercial purposes.
+Copyright © 2026 Harish Patil
 
-"Non-commercial" means use that is not intended for or directed toward commercial advantage or monetary compensation.
+All rights reserved except as expressly granted
+below.
 
-Any use of the Software, or of derivative works, in a product or service that is sold, licensed, or used to provide paid services (including but not limited to paid SaaS offerings, commercial IDE extensions, or consulting in which the Software is a material component of the deliverable) requires a separate commercial license from Harish Patil.
+1. Scope
 
-The Software is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall the authors or copyright holders be liable for any claim, damages or other liability, whether in an action of contract, tort or otherwise, arising from, out of or in connection with the Software or the use or other dealings in the Software.
+This license applies only to the proprietary
+PinSight components expressly designated as
+being distributed under this license.
 
-This project is source-available and is not "open source" as defined by the Open Source Initiative.
+Intel Pin, STAPIN, third-party software,
+workloads, and independently licensed companion
+components remain subject to their respective
+licenses and notices.
 
-Commercial licensing and support: pinsight.licensing@gmail.com
+2. Permitted Use
+
+Subject to compliance with this license, you
+are granted a non-exclusive, royalty-free
+license to install and use the covered PinSight
+components for:
+
+- Personal learning and experimentation.
+- Academic research and education.
+- Noncommercial research and development.
+- Internal commercial research, technical
+  evaluation, testing, and benchmarking.
+- Internal, nonproduction proof-of-concept
+  development and integration evaluation.
+
+These permissions include investigating
+applications and binaries that you are otherwise
+authorized to analyze, including proprietary
+applications.
+
+No fixed evaluation period applies.
+
+3. Commercial Licensing
+
+A separate written commercial license is required
+for uses outside the permissions granted in
+Section 2, including:
+
+- Routine production or operational deployment.
+- Integration into commercially distributed
+  products.
+- Use in delivering commercial program-analysis
+  services to third parties.
+- Offering PinSight functionality as a hosted
+  or managed service.
+- Commercial redistribution or sublicensing of
+  the covered components.
+
+Commercial licensing inquiries may be directed
+to:
+
+pinsight.licensing@gmail.com
+
+4. User Applications and Results
+
+This license does not transfer ownership of
+user applications, independently developed
+instrumentation code, integration code, or
+investigation results to the PinSight licensor.
+
+Users may retain, analyze, and publish their
+investigation results, subject to applicable
+third-party rights and confidentiality
+obligations.
+
+This license does not grant additional rights
+to proprietary PinSight implementation material
+or third-party code incorporated into generated
+outputs.
+
+5. Redistribution and Modification
+
+Except as expressly authorized in writing, this
+license does not grant permission to redistribute,
+sublicense, or distribute modified versions of
+the covered proprietary PinSight components.
+
+Copies reasonably necessary for permitted
+installation, evaluation, and backup are allowed.
+
+All applicable copyright and license notices
+must be preserved.
+
+6. Third-Party Components
+
+Components distributed under separate licenses
+remain governed by those licenses.
+
+Nothing in this license restricts rights
+independently granted under those licenses or
+grants additional rights to third-party
+intellectual property.
+
+7. Termination
+
+The permissions granted under this license
+terminate upon material breach of its terms.
+
+Upon termination, the licensee must cease use
+of the covered components unless otherwise
+authorized in writing.
+
+8. Disclaimer
+
+THE COVERED SOFTWARE IS PROVIDED "AS IS,"
+WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, AND NON-INFRINGEMENT.
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE
+COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY
+CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM
+THE SOFTWARE OR ITS USE.
+
+9. Contact
+
+PinSight Licensing
+
+pinsight.licensing@gmail.com

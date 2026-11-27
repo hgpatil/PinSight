@@ -7,3 +7,7 @@ RC10 also passed one bounded direct Codex and one bounded direct Claude Code xz 
 Every successful recovery execution preserved exact packaged-native stdout (34,496 bytes, SHA-256 `04dcbbcca26e90b9200605c874f3eda0e2796a4de351bab678c3c0cc1e0272e7`) and empty stderr. Application exit attribution can remain unknown even when Pin returns zero and producer completion is valid.
 
 These are functional demonstrations, not blinded/statistical comparisons or proof of general agent effectiveness. Claude permission compliance was partial because its session transitioned from Manual to Auto. Networked image construction is non-hermetic; runtime containers have no network. BYOB targets compatible x86-64 Linux ELF/DWARF and does not make malicious code safe.
+
+The public companion contains no PinSight implementation source. The binary
+artifact and its components have mixed license terms; technical qualification is
+not a claim that every component is open source or suitable for production.

@@ -1,9 +1,24 @@
 cff-version: 1.2.0
 title: "PinSight"
-message: "Citation metadata will be completed from the approved paper and public artifact records before release."
+message: "Please cite the associated paper and this versioned software artifact."
 type: software
-authors: []
+version: 1.0.0
+date-released: "@PUBLIC_RELEASE_DATE@"
+doi: "@ZENODO_VERSION_DOI@"
+authors:
+  - family-names: "Patil"
+    given-names: "Harish"
+  - family-names: "Shalom"
+    given-names: "Idan"
+  - family-names: "Cabot"
+    given-names: "Pablo Sebastian"
+  - family-names: "Gherzan"
+    given-names: "Mircea"
+  - family-names: "Mustafa"
+    given-names: "Muhammad"
 abstract: >-
-  Private integration draft for the PinSight project repository. Author order,
-  affiliations, public repository identifiers, arXiv identifiers, DOI, version,
-  and release date remain intentionally omitted until confirmed.
+  Companion launcher and documentation for the STAPIN/PinSight software artifact.
+  The proprietary PinSight implementation is distributed as a binary in the
+  separately versioned, mixed-license research artifact.
+repository-code: "https://github.com/hgpatil/PinSight"
+url: "https://doi.org/@ZENODO_VERSION_DOI@"

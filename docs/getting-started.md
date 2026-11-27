@@ -2,7 +2,7 @@
 
 ## 1. Understand the two directories
 
-The **research artifact** contains the release, Dockerfile, Intel Pin kit, STAPIN binary SDK, PinSight executable, workloads, validators, and five deterministic demonstrations. This **companion repository** supplies friendly Make targets and tutorials. It delegates to the artifact and cannot fetch a private Zenodo draft.
+The **research artifact** contains the release, Dockerfile, Intel Pin kit, STAPIN binary SDK, PinSight executable, workloads, validators, and five deterministic demonstrations. This **companion repository** supplies friendly Make targets and tutorials. Download version 1.0.0 from `https://doi.org/@ZENODO_VERSION_DOI@`, verify `@PUBLIC_ARCHIVE_SHA256@`, extract `@PUBLIC_ARCHIVE_FILENAME@`, and point `ARTIFACT_DIR` at its `release/` directory. The companion does not download or redistribute the artifact automatically.
 
 Requirements are x86-64 Linux (`linux/amd64`), Python 3.10 or later, GNU Make, Docker Engine with a running daemon, network access while the image is built, and external disk space for the image and evidence. Runtime containers have no network.
 
