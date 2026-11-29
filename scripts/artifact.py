@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (C) 2026 Harish Patil
 # SPDX-License-Identifier: BSD-3-Clause
-"""Private GitHub front end for an already obtained PinSight artifact.
+"""Companion front end for an already obtained PinSight artifact.
 
 This bootstrap does not download private drafts and does not duplicate the
 qualified artifact launcher.  It validates an explicit extracted release
@@ -33,13 +33,13 @@ make ARTIFACT_DIR=/absolute/path/to/extracted/release results
 make ARTIFACT_DIR=/absolute/path/to/extracted/release TARGET_DIR=/absolute/input OUTPUT_DIR=/absolute/output mcp.prepare
 make ARTIFACT_DIR=/absolute/path/to/extracted/release MCP_CONFIG=/absolute/output/.pinsight-mcp/connection.json mcp
 
-For the conditional native-only Path B artifact:
-make ARTIFACT_DIR=/absolute/path/to/extracted/path-b eval.build
-make ARTIFACT_DIR=/absolute/path/to/extracted/path-b eval.run-all
-make ARTIFACT_DIR=/absolute/path/to/extracted/path-b core.build
-make ARTIFACT_DIR=/absolute/path/to/extracted/path-b core.check
-make ARTIFACT_DIR=/absolute/path/to/extracted/path-b TARGET_DIR=/absolute/input OUTPUT_DIR=/absolute/output core.prepare
-make ARTIFACT_DIR=/absolute/path/to/extracted/path-b MCP_CONFIG=/absolute/output/.pinsight-mcp/connection.json core.mcp
+For the native-only Core edition:
+make ARTIFACT_DIR=/absolute/path/to/extracted/artifact eval.build
+make ARTIFACT_DIR=/absolute/path/to/extracted/artifact eval.run-all
+make ARTIFACT_DIR=/absolute/path/to/extracted/artifact core.build
+make ARTIFACT_DIR=/absolute/path/to/extracted/artifact core.check
+make ARTIFACT_DIR=/absolute/path/to/extracted/artifact TARGET_DIR=/absolute/input OUTPUT_DIR=/absolute/output core.prepare
+make ARTIFACT_DIR=/absolute/path/to/extracted/artifact MCP_CONFIG=/absolute/output/.pinsight-mcp/connection.json core.mcp
 
 Set SUDO=1 for the artifact launcher's interactive sudo-docker mode.
 There is no public artifact download yet; private preview credentials are

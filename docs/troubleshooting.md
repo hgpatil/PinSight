@@ -2,7 +2,7 @@
 
 | Symptom | Probable cause | Diagnostic | Appropriate recovery |
 |---|---|---|---|
-| Artifact missing or incompatible | Missing/wrong `ARTIFACT_DIR` | `test -f "$ARTIFACT_DIR/SHA256SUMS"` | Download the Path B artifact, verify its published checksum, and point to the extracted artifact root—not the archive or companion repo. |
+| Artifact missing or incompatible | Missing/wrong `ARTIFACT_DIR` | `test -f "$ARTIFACT_DIR/SHA256SUMS"` | Download the versioned artifact, verify its published checksum, and point to the extracted artifact root—not the archive or companion repo. |
 | State belongs to another run | Reused output/runtime directory | Inspect the connection and launch receipts | Use fresh roots; do not delete evidence from a failed run. |
 | Registered MCP command cannot find image/state | Wrong prepared connection or artifact path | Inspect the registered quiet launcher and `.pinsight-mcp/connection.json` | Run `core.prepare` again with explicit `ARTIFACT_DIR`, `TARGET_DIR`, and `OUTPUT_DIR`. |
 | Foreground Docker works; MCP startup fails | Interactive authorization does not cover a new-session subprocess with no password input | Run the complete Python detached preflight in `getting-started.md` | Stop before agent use; ask the administrator for an approved policy. Do not assume `sudo -v` is sufficient. |

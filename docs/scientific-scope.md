@@ -1,6 +1,6 @@
 # Scientific scope
 
-The paper evaluates the full STAPIN-enabled research system. Path B distributes
+The paper evaluates the full STAPIN-enabled research system. This edition distributes
 four selected demonstrations as precompiled binary STAPIN tools and provides a
 separate native-only PinSight Core for interactive investigations. Core does not
 provide source parameter names, source types, local variables, object layouts,
@@ -16,3 +16,8 @@ complete noninterference.
 
 The common binary evaluation reproduces selected observations, not the entire
 historical experiment campaign and not programmable STAPIN development.
+
+The distributed edition was validated through fresh extraction, installation
+and execution on one author-operated Linux x86-64 host. Second-host execution
+remains deferred. Successful reproduction of the earlier STAPIN-enabled edition
+does not establish second-host reproduction of this edition.

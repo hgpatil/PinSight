@@ -8,13 +8,11 @@ application output, and cleanup evidence.
 
 ## Versioned research artifact
 
-The selected Path B artifact is version `1.0.0-core`, with reserved version DOI
+The research artifact is version `1.0.0-core`, with version DOI
 [`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975).
-Its final release fields remain:
-
-- archive: `@PUBLIC_ARCHIVE_FILENAME@`
-- SHA-256: `@PUBLIC_ARCHIVE_SHA256@`
-- publication date: `@PUBLIC_RELEASE_DATE@`
+- archive: `stapin-pinsight-research-artifact-1.0.0-core.tar.gz`
+- SHA-256: `edbbe6f56cf544607ef104d7af0b11d1a947e1b513e725c209460158dff38f54`
+- planned publication date: `2026-11-30`
 
 After publication, verify the archive checksum, extract it, and begin with
 `START_HERE.md`. The artifact contains two independent environments:
@@ -50,7 +48,7 @@ flowchart LR
 ## Quick start
 
 ```sh
-export ARTIFACT_DIR=/absolute/path/to/extracted/path-b-artifact
+export ARTIFACT_DIR=/absolute/path/to/extracted/stapin-pinsight-research-artifact-1.0.0-core
 make ARTIFACT_DIR="$ARTIFACT_DIR" check
 make ARTIFACT_DIR="$ARTIFACT_DIR" eval.build
 make ARTIFACT_DIR="$ARTIFACT_DIR" eval.run-all
@@ -60,7 +58,7 @@ make ARTIFACT_DIR="$ARTIFACT_DIR" core.check
 
 These deterministic checks require no model credentials. The optional live Core
 tutorials require a separately installed and authenticated Codex client and
-detached Docker access. See [the Path B guide](docs/core-path-b.md),
+detached Docker access. See [the Core guide](docs/core-edition.md),
 [getting started](docs/getting-started.md), [xz](docs/tutorial-xz.md), and
 [BYOB](docs/tutorial-byob.md).
 
@@ -71,9 +69,9 @@ except where a file states different terms. This repository contains no
 proprietary PinSight executable, implementation source, Intel Pin kit, STAPIN
 SDK, or research artifact binary payload.
 
-The separately distributed PinSight Core executable is proprietary. Its
-proposed Research and Evaluation License v1.0 is pending legal review and
-explicit adoption. It is intended to permit personal and academic research and
+The separately distributed PinSight Core executable is proprietary and is
+licensed under the PinSight Research and Evaluation License v1.0. It permits
+personal and academic research and
 internal commercial research/evaluation, testing, benchmarking, and
 nonproduction proofs of concept without a fixed duration. Production deployment
 and commercial redistribution require separate authorization; contact
