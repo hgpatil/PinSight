@@ -1,0 +1,42 @@
+# PinSight Core conditional Path B
+
+PinSight Core is the native-Intel-Pin interactive edition. It provides binary
+image and routine discovery plus task-specific native Pintool synthesis. It
+does not provide STAPIN source-level semantics. A separate, binary-only STAPIN
+evaluation reproduces four selected scientific demonstrations without a coding
+agent.
+
+Path B version `1.0.0-core` has reserved version DOI
+[`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975). Once the
+record is published, verify `@PUBLIC_ARCHIVE_SHA256@` for
+`@PUBLIC_ARCHIVE_FILENAME@`, extract it, and set `ARTIFACT_DIR` to its root.
+The publication date remains `@PUBLIC_RELEASE_DATE@` until release.
+
+The deterministic path needs Docker but no model account:
+
+```sh
+make ARTIFACT_DIR="$ARTIFACT_DIR" eval.build
+make ARTIFACT_DIR="$ARTIFACT_DIR" eval.run-all
+make ARTIFACT_DIR="$ARTIFACT_DIR" core.build
+make ARTIFACT_DIR="$ARTIFACT_DIR" core.check
+```
+
+For an optional Codex investigation, create fresh target and output directories
+with the ownership and permissions described by the artifact's
+`docs/DEPLOYMENT.md`, then run:
+
+```sh
+make ARTIFACT_DIR="$ARTIFACT_DIR" \
+  TARGET_DIR="$TARGET_DIR" OUTPUT_DIR="$OUTPUT_DIR" core.prepare
+make ARTIFACT_DIR="$ARTIFACT_DIR" \
+  MCP_CONFIG="$OUTPUT_DIR/.pinsight-mcp/connection.json" core.mcp
+```
+
+The second command is the quiet MCP stdio launcher used in Codex registration.
+Registration alone does not prove server initialization or tool discovery; the
+client and its transcript must show the eight Core operations. Tool
+preapproval authorizes accepted arguments and is not per-argument review or an
+adversarial containment guarantee.
+
+See the artifact's `START_HERE.md` and its three tutorials for the complete
+workflow, evidence inspection, repeated-execution warning, and limitations.

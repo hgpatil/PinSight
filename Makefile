@@ -5,10 +5,10 @@ PYTHON ?= python3
 ARTIFACT_DIR ?=
 LAUNCHER := scripts/artifact.py
 
-.PHONY: help check docker.build test pinsight results mcp.prepare mcp
+.PHONY: help check docker.build test pinsight results mcp.prepare mcp eval.build eval.run-all core.build core.check core.prepare core.mcp
 
 help:
 	@$(PYTHON) $(LAUNCHER) help
 
-check docker.build test pinsight results mcp.prepare mcp:
+check docker.build test pinsight results mcp.prepare mcp eval.build eval.run-all core.build core.check core.prepare core.mcp:
 	@$(PYTHON) $(LAUNCHER) $@ --artifact-dir "$(ARTIFACT_DIR)"

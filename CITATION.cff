@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-title: "PinSight"
+title: "STAPIN and PinSight: Extending Intel Pin with Source-Level Semantics for AI-Assisted Program Analysis"
 message: "Please cite the associated paper and this versioned software artifact."
 type: software
-version: 1.0.0
+version: 1.0.0-core
 date-released: "@PUBLIC_RELEASE_DATE@"
-doi: "@ZENODO_VERSION_DOI@"
+doi: "10.5281/zenodo.24290975"
 authors:
   - family-names: "Patil"
     given-names: "Harish"
@@ -17,8 +17,7 @@ authors:
   - family-names: "Mustafa"
     given-names: "Muhammad"
 abstract: >-
-  Companion launcher and documentation for the STAPIN/PinSight software artifact.
-  The proprietary PinSight implementation is distributed as a binary in the
-  separately versioned, mixed-license research artifact.
+  BSD-licensed companion launcher and documentation for the Path B software
+  artifact: a binary-only STAPIN evaluation and native-only PinSight Core.
 repository-code: "https://github.com/hgpatil/PinSight"
-url: "https://doi.org/@ZENODO_VERSION_DOI@"
+url: "https://doi.org/10.5281/zenodo.24290975"
