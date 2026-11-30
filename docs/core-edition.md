@@ -39,5 +39,13 @@ client and its transcript must show the eight Core operations. Tool
 preapproval authorizes accepted arguments and is not per-argument review or an
 adversarial containment guarantee.
 
+Two approval experiences are documented in the
+[LULESH tutorial](tutorial-lulesh.md#3-choose-approval-mode): individual
+on-request approval for unfamiliar investigations, and an explicit opt-in
+five-tool configuration for the tutorial. The bounded configuration approves
+only `start_session`, `explore_binary`, `count_calls`, `synthesize_tool`, and
+`end_session`. It does not approve shell access or disable the read-only
+sandbox.
+
 See the artifact's `START_HERE.md` and its three tutorials for the complete
 workflow, evidence inspection, repeated-execution warning, and limitations.

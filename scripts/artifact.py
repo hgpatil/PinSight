@@ -41,9 +41,9 @@ make ARTIFACT_DIR=/absolute/path/to/extracted/artifact core.check
 make ARTIFACT_DIR=/absolute/path/to/extracted/artifact TARGET_DIR=/absolute/input OUTPUT_DIR=/absolute/output core.prepare
 make ARTIFACT_DIR=/absolute/path/to/extracted/artifact MCP_CONFIG=/absolute/output/.pinsight-mcp/connection.json core.mcp
 
-Set SUDO=1 for the artifact launcher's interactive sudo-docker mode.
-There is no public artifact download yet; private preview credentials are
-never accepted or stored by this script.
+Obtain version 1.0.0-core through https://doi.org/10.5281/zenodo.24290975,
+verify its published checksum, and pass the extracted root as ARTIFACT_DIR.
+This script never downloads artifacts or accepts credentials.
 """)
 
 
@@ -55,7 +55,7 @@ def main(argv=None):
     if a.command == "help":
         help_text(); return 0
     if not a.artifact_dir:
-        print("artifact not publicly available; provide ARTIFACT_DIR for an authorized extracted private artifact", file=sys.stderr)
+        print("provide ARTIFACT_DIR for the verified, extracted artifact", file=sys.stderr)
         return 2
     root = Path(a.artifact_dir).expanduser().resolve()
     required = (root / "Makefile", root / "SHA256SUMS", root / "scripts" / "artifact.py")

@@ -17,7 +17,13 @@ complete noninterference.
 The common binary evaluation reproduces selected observations, not the entire
 historical experiment campaign and not programmable STAPIN development.
 
-The distributed edition was validated through fresh extraction, installation
-and execution on one author-operated Linux x86-64 host. Second-host execution
-remains deferred. Successful reproduction of the earlier STAPIN-enabled edition
-does not establish second-host reproduction of this edition.
+The exact `1.0.0-core` archive was subsequently reproduced on a second
+author-operated Linux x86-64 host. Archive/internal verification, both image
+builds, all four workload validators, the unmodified Core installation check,
+eight-tool discovery, and an interactive LULESH investigation completed. The
+retained LULESH JSON aggregates were independently recomputed and agreed with
+the agent report. This is not independent third-party reproduction and does
+not independently prove full instrumentation correctness. Formal POV-Ray WT4
+container finalization was not performed on that host. Logical session success
+was followed by launcher SIGTERM/exit 143 with a cleanup receipt establishing
+container absence; it was not a normal launcher exit.
