@@ -12,6 +12,12 @@ pipeline.
 **[Getting Started](docs/getting-started.md)** ·
 **[See PinSight in Action](docs/examples/PinSight_Core_Example_Session_20261130.md)**
 
+[![Codex requests approval to run agent-generated native Pin instrumentation through PinSight Core](docs/examples/images/synthesize-tool-approval.webp)](docs/examples/PinSight_Core_Example_Session_20261130.md)
+
+*An actual author-operated PinSight Core session: Codex presents generated
+native Pin instrumentation for developer approval before compilation and
+execution. [Follow the illustrated walkthrough.](docs/examples/PinSight_Core_Example_Session_20261130.md)*
+
 ## Why PinSight
 
 Native program analysis often requires a developer to translate a question

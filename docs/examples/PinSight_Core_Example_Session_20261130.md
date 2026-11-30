@@ -13,6 +13,10 @@
 
 This screened public example was reconstructed from retained terminal outputs and interactive observations from the November 30 evaluation. It is not a verbatim transcript, independent third-party reproduction, or a claim of publication. Private machine paths, credentials, and unrelated research state are omitted. The archive was tested before public release.
 
+The screenshots are actual captures from that author-operated session. The
+surrounding prose reconstructs the sequence from retained evidence; it does
+not purport to reproduce every terminal line or approval event verbatim.
+
 ## 1. What is being evaluated?
 
 The distribution separates two environments: an agent-free, binary-only STAPIN scientific evaluation and an interactive native-Pin PinSight Core environment. Core does not provide STAPIN source-level semantics. The integrated STAPIN-enabled PinSight research implementation is not distributed in this edition.
@@ -78,7 +82,7 @@ The MCP server was registered using `codex mcp add pinsight` with the Python lau
 
 The `/mcp` display confirmed `pinsight: connected (8 tools)`. The investigation prompt restricted use to PinSight.
 
-## 6. The question given to Codex
+## 6. Asking the investigation question
 
 > Use only the PinSight MCP tools for this investigation. Among routine-entry events for routines enumerated in the main executable during `lulesh2.0 -s 3 -i 2`, which ten identities have the largest counts? Report counts, total population, and top-ten fraction. Coalesce aliases by runtime address; sort count descending then image-relative offset ascending. Preserve the generated instrumentation and runtime evidence. Explain what the observations establish and any relevant limitations. End the PinSight session when finished.
 
@@ -87,6 +91,23 @@ The agent received the question, not the expected numerical answer. This was an 
 ## 7. Human interaction and approvals
 
 The evaluator initially selected individual approval for expected MCP operations. Repeated prompts interrupted the workflow, so session-scoped approval was selected for subsequent expected tool classes. New tool classes still required approval. No permanent global approval was requested.
+
+![Codex approval dialog for PinSight Core start_session, showing the admitted LULESH invocation](images/start-session-approval.webp)
+
+*Actual screenshot: Codex asks the developer to approve `start_session` with
+the LULESH arguments. Approval is visible and deliberate; the screenshot is
+not a reconstruction.*
+
+After session admission, Core enumerated the main executable's available
+routine identities. Codex then authored a task-specific C++ Pintool rather
+than relying only on a fixed counter. Before PinSight compiled or ran that
+source, the client presented the `synthesize_tool` request for approval.
+
+![Codex approval dialog for synthesize_tool, with the beginning of agent-generated native Pin C++ visible](images/synthesize-tool-approval.webp)
+
+*Actual screenshot: the client displays the generated native Pin source as
+part of the `synthesize_tool` approval. Tool-level approval governs the tool
+class and is not an argument-by-argument scientific review.*
 
 For public documentation, offer individual approval for unfamiliar workloads and an explicitly opt-in streamlined mode for trusted tutorial workloads. Tool-level preapproval is not per-argument review or a guarantee of adversarial containment.
 
@@ -119,9 +140,22 @@ The interactive investigation completed in approximately 3 minutes 54 seconds (c
 
 The application output reported 16 OpenMP threads, problem size 3, one MPI task, two iterations, final origin energy 1.027369e+04 and maximum relative symmetry difference 5.457625e-15. The energy and symmetry fields agreed with earlier qualified observations. Routine-entry frequency is not elapsed-time hotness. Earlier qualification reported 13,773 entries; thread configuration is a plausible explanation for the difference, not a verified causal attribution.
 
+![Final Codex result showing the ranked LULESH routine-entry table, population accounting, evidence paths, and successful PinSight session completion](images/lulesh-investigation-results.webp)
+
+*Actual screenshot: Codex reports the ranked routine-entry observations,
+explains the measured population and its limitations, identifies retained
+generated source and runtime evidence, and records successful PinSight
+session completion. The numerical table is evidence from this particular
+run, not a universal LULESH profile.*
+
 ## 9. Evidence and cleanup
 
 Retained evidence included three generated synthesis C++ files, discovery instrumentation, two structured result JSON files, two completion markers, captured application stdout and a cleanup receipt. The selected result reported exit_code=0; this is not an independently established application exit status.
+
+The generated C++ and structured result paths shown in the result screenshot
+are container-visible evidence paths. The user-facing tutorial explains how
+to locate the corresponding files below the mounted output directory and
+recompute the reported aggregates without printing the full result JSON.
 
 The launcher cleanup receipt reported `container_absent=true`, `interrupted=true`, `signal=15`, and `exit_code=143`. Final `docker ps -a` showed no containers. Thus removal was confirmed, but normal launcher termination was not. The temporary isolated authentication file was removed.
 
