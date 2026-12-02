@@ -21,3 +21,24 @@ abstract: >-
   a binary-only STAPIN evaluation and native-only PinSight Core.
 repository-code: "https://github.com/hgpatil/PinSight"
 url: "https://doi.org/10.5281/zenodo.24290975"
+preferred-citation:
+  type: article
+  title: "STAPIN and PinSight: Extending Intel Pin with Source-Level Semantics for AI-Assisted Program Analysis"
+  authors:
+    - family-names: "Patil"
+      given-names: "Harish"
+    - family-names: "Shalom"
+      given-names: "Idan"
+    - family-names: "Cabot"
+      given-names: "Pablo Sebastian"
+    - family-names: "Gherzan"
+      given-names: "Mircea"
+    - family-names: "Mustafa"
+      given-names: "Muhammad"
+  year: 2026
+  month: 12
+  identifiers:
+    - type: other
+      value: "arXiv:2612.00363"
+      description: "arXiv identifier"
+  url: "https://arxiv.org/abs/2612.00363v1"

@@ -7,7 +7,7 @@ runtime evidence. **PinSight is not an LLM.** The agent reasons about the
 investigation; PinSight provides the bounded instrumentation and evidence
 pipeline.
 
-**[Research paper](#research-paper)** *(arXiv identifier pending)* ·
+**[Research paper](https://arxiv.org/abs/2612.00363v1)** ·
 **[Versioned research artifact](https://doi.org/10.5281/zenodo.24290975)** ·
 **[Getting Started](docs/getting-started.md)** ·
 **[See PinSight in Action](docs/examples/PinSight_Core_Example_Session_20261130.md)**
@@ -91,10 +91,13 @@ agent blindness, complete noninterference, or model superiority.
 
 The research artifact is version **`1.0.0-core`**, with version DOI
 [`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975).
+The concept DOI
+[`10.5281/zenodo.24290974`](https://doi.org/10.5281/zenodo.24290974)
+identifies the artifact across versions.
 
 - Archive: `stapin-pinsight-research-artifact-1.0.0-core.tar.gz`
 - SHA-256: `edbbe6f56cf544607ef104d7af0b11d1a947e1b513e725c209460158dff38f54`
-- Planned publication date: `2026-11-30`
+- Publication date: `2026-11-30`
 
 The artifact contains two independent environments:
 
@@ -159,15 +162,13 @@ Validate → Investigate**.
 
 ### Download and verify
 
-The direct Zenodo file URL below is the intended form and is **pending
-verification after publication**. The DOI landing page is authoritative until
-the published download has been checked.
+The published archive is available from the versioned Zenodo record. The
+version DOI remains the authoritative landing page for metadata and files.
 
 ```sh
 export ARCHIVE=stapin-pinsight-research-artifact-1.0.0-core.tar.gz
 export EXPECTED_SHA256=edbbe6f56cf544607ef104d7af0b11d1a947e1b513e725c209460158dff38f54
 
-# Pending verification after publication:
 export ARTIFACT_URL="https://zenodo.org/records/24290975/files/$ARCHIVE?download=1"
 curl -fL "$ARTIFACT_URL" -o "$ARCHIVE"
 printf '%s  %s\n' "$EXPECTED_SHA256" "$ARCHIVE" | sha256sum --check --strict
@@ -276,12 +277,9 @@ both established container absence.
 
 ## Research paper
 
-The five-author manuscript is titled *STAPIN and PinSight: Extending Intel Pin
-with Source-Level Semantics for AI-Assisted Program Analysis*. An arXiv
-identifier is pending; this README will link to the versioned paper after it is
-available. The manuscript describes the full STAPIN-enabled research system,
-while this public edition separates the binary-only STAPIN evaluation from the
-independent native-only PinSight Core environment.
+The five-author manuscript, *STAPIN and PinSight: Extending Intel Pin with Source-Level Semantics for AI-Assisted Program Analysis*, is publicly available as [arXiv:2612.00363v1](https://arxiv.org/abs/2612.00363v1).
+
+The manuscript describes the full STAPIN-enabled research system, while this public edition separates the binary-only STAPIN evaluation from the independent native-only PinSight Core environment.
 
 Use [CITATION.cff](CITATION.cff) to cite the paper and versioned artifact.
 See the [paper, repository, and artifact map](docs/paper-artifact-map.md) for

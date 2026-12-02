@@ -9,7 +9,8 @@
 
 **Research artifact:** https://doi.org/10.5281/zenodo.24290975 (reserved DOI at time of test)
 
-**Research paper:** arXiv identifier pending at time of test.
+**Research paper:** the identifier was pending at the time of test; the paper
+is now available as [arXiv:2612.00363v1](https://arxiv.org/abs/2612.00363v1).
 
 This screened public example was reconstructed from retained terminal outputs and interactive observations from the November 30 evaluation. It is not a verbatim transcript, independent third-party reproduction, or a claim of publication. Private machine paths, credentials, and unrelated research state are omitted. The archive was tested before public release.
 

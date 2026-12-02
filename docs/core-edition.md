@@ -7,11 +7,11 @@ evaluation reproduces four selected scientific demonstrations without a coding
 agent.
 
 Version `1.0.0-core` has DOI
-[`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975). Once the
-record is published, verify
+[`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975). Download
+the published archive and verify
 `edbbe6f56cf544607ef104d7af0b11d1a947e1b513e725c209460158dff38f54`
 for `stapin-pinsight-research-artifact-1.0.0-core.tar.gz`, extract it, and set
-`ARTIFACT_DIR` to its root. The planned publication date is `2026-11-30`.
+`ARTIFACT_DIR` to its root. The artifact publication date is `2026-11-30`.
 
 The deterministic path needs Docker but no model account:
 

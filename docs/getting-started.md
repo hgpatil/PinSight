@@ -22,8 +22,15 @@ requires administrator approval; a fresh login may be required after an
 approved membership change. Rootless Docker has not been qualified.
 
 Download version `1.0.0-core` from the version DOI
-[`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975) after the
-record is published. Verify
+[`10.5281/zenodo.24290975`](https://doi.org/10.5281/zenodo.24290975), or use
+the published archive URL directly:
+
+```sh
+export ARCHIVE=stapin-pinsight-research-artifact-1.0.0-core.tar.gz
+curl -fL "https://zenodo.org/records/24290975/files/$ARCHIVE?download=1" -o "$ARCHIVE"
+```
+
+Verify
 `edbbe6f56cf544607ef104d7af0b11d1a947e1b513e725c209460158dff38f54`
 for `stapin-pinsight-research-artifact-1.0.0-core.tar.gz`, extract it, and set:
 
